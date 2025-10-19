@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TEAM BLACK SHADOW</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{
+      --bg:#07060a;
+      --panel:#0f1115;
+      --neon1: #00ffea;
+      --neon2: #7c4dff;
+      --neon3: #ff4da6;
+      --neon4: #ffd166;
+      --neon5: #4de08a;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,77,255,0.04), transparent),
+                  radial-gradient(800px 400px at 90% 80%, rgba(0,255,234,0.02), transparent),
+                  var(--bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+      color:#cbd5e1;
+    }
+
+    .wrap{
+      width:min(920px,94vw);
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:32px;
+      box-shadow:0 6px 30px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      align-items:center;
+      position:relative;
+    }
+
+    h1{
+      margin:0 0 6px 0;
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:0.6px;
+      color:#9fb6ff;
+    }
+    p.sub{margin:0 0 14px 0;font-size:12px;opacity:0.6}
+
+    .btns{
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+      align-items:center;
+    }
+
+    .hack-btn{
+      --neon:var(--neon1);
+      position:relative;
+      width:92%;
+      max-width:880px;
+      height:60px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.05);
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 28px;
+      color:#e6f7ff;
+      font-weight:700;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+      overflow:visible;
+      cursor:pointer;
+      box-shadow:0 8px 28px rgba(0,0,0,0.7);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+
+    .hack-btn:hover{transform:translateY(-4px);}
+
+    .hack-btn::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      border-radius:12px;
+      pointer-events:none;
+      box-shadow:
+        0 0 25px 2px var(--neon),
+        0 0 60px 10px rgba(0,0,0,0.1);
+      opacity:0.85;
+      mix-blend-mode:screen;
+      animation: glowmove 3s linear infinite alternate;
+    }
+
+    @keyframes glowmove{
+      0%{box-shadow:0 0 20px 1px var(--neon),0 0 40px 8px var(--neon);}
+      100%{box-shadow:0 0 35px 4px var(--neon),0 0 80px 16px var(--neon);}
+    }
+
+    .left{display:flex;align-items:center;gap:14px;}
+    .dot{
+      width:14px;height:14px;border-radius:4px;background:var(--neon);
+      box-shadow:0 0 18px var(--neon);
+    }
+    .label{font-size:14px;opacity:0.98}
+
+    .light-strip{
+      position:relative;
+      width:8px;height:44px;border-radius:6px;overflow:hidden;
+      background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(0,0,0,0.06));
+      box-shadow:inset 0 -6px 18px rgba(0,0,0,0.6);
+    }
+    .beam{
+      position:absolute;left:-50%;top:-30%;width:200%;height:160%;
+      transform:rotate(25deg);
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.75),transparent);
+      opacity:0.2;
+      mix-blend-mode:screen;
+      animation:sweep 2.2s linear infinite alternate;
+    }
+
+    @keyframes sweep{
+      0%{transform:translateX(-120%) rotate(25deg);opacity:0.1;}
+      50%{transform:translateX(0%) rotate(25deg);opacity:0.6;}
+      100%{transform:translateX(120%) rotate(25deg);opacity:0.1;}
+    }
+
+    .b-1{--neon:var(--neon1)}
+    .b-2{--neon:var(--neon2)}
+    .b-3{--neon:var(--neon3)}
+    .b-4{--neon:var(--neon4)}
+    .b-5{--neon:var(--neon5)}
+
+    /* WhatsApp logo glowing above each button */
+    .wa-icon{
+      position:absolute;
+      top:-20px;
+      left:12px;
+      font-size:20px;
+      color:#25D366;
+      text-shadow:0 0 10px #25D366,0 0 20px #25D366;
+      animation:waglow 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes waglow{
+      from{transform:translateY(0);opacity:0.7;text-shadow:0 0 6px #25D366;}
+      to{transform:translateY(-3px);opacity:1;text-shadow:0 0 20px #25D366,0 0 40px #25D366;}
+    }
+
+    @media (max-width:520px){
+      .hack-btn{height:54px;padding:0 18px;}
+      .wa-icon{font-size:17px;top:-18px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>👑CONTACT TOUSEEF-HACKER</h1>
+    <p class="sub">CLICK THE BUTTON AND CONTACT OWNER OF TEAM BLACK SHADOW     </p>
+
+    <div class="btns">
+      <div style="position:relative;width:100%;">
+        <i class="fab fa-whatsapp wa-icon"></i>
+        <button class="hack-btn b-1" onclick="pulse(this)">
+          <div class="left"><span class="dot"></span><span class="label"></span></div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="label">1st NUMBER OF TOUSEEF-HACKER👑</span>
+            <span class="light-strip"><span class="beam"></span></span>
+          </div>
+        </button>
+        <!-- Link added under the first button (no other changes) -->
+        <div style="margin-top:8px;text-align:left;direction:ltr;font-size:13px;">
+          <a href="https://Wa.me/923216108725?text=┾𝐇𝐞𝐥𝐥𝐨⏤͟͟͞͞TOUSEEF_HACKERཀ͜͡" target="_blank" rel="noopener noreferrer" style="color:#25D366;text-decoration:none;">
+            https://Wa.me/923216108725?text=┾𝐇𝐞𝐥𝐥𝐨⏤͟͟͞͞TOUSEEF_HACKERཀ͜͡
+          </a>
+        </div>
+      </div>
+
+      <div style="position:relative;width:100%;">
+        <i class="fab fa-whatsapp wa-icon"></i>
+        <button class="hack-btn b-2" onclick="pulse(this)">
+          <div class="left"><span class="dot"></span><span class="label">سروس ۲</span></div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="label">اکسپلور</span>
+            <span class="light-strip"><span class="beam"></span></span>
+          </div>
+        </button>
+      </div>
+
+      <div style="position:relative;width:100%;">
+        <i class="fab fa-whatsapp wa-icon"></i>
+        <button class="hack-btn b-3" onclick="pulse(this)">
+          <div class="left"><span class="dot"></span><span class="label">سروس ۳</span></div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="label">تفصیلات</span>
+            <span class="light-strip"><span class="beam"></span></span>
+          </div>
+        </button>
+      </div>
+
+      <div style="position:relative;width:100%;">
+        <i class="fab fa-whatsapp wa-icon"></i>
+        <button class="hack-btn b-4" onclick="pulse(this)">
+          <div class="left"><span class="dot"></span><span class="label">سروس ۴</span></div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="label">اپ ڈیٹ</span>
+            <span class="light-strip"><span class="beam"></span></span>
+          </div>
+        </button>
+      </div>
+
+      <div style="position:relative;width:100%;">
+        <i class="fab fa-whatsapp wa-icon"></i>
+        <button class="hack-btn b-5" onclick="pulse(this)">
+          <div class="left"><span class="dot"></span><span class="label">سروس ۵</span></div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="label">چالو کریں</span>
+            <span class="light-strip"><span class="beam"></span></span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <p class="note">نوٹ: ہر بٹن پر ہوور یا کلک کریں — روشنی آگے پیچھے حرکت کرے گی 🌟</p>
+  </div>
+
+  <script>
+    function pulse(btn){
+      const pulseEl=document.createElement('span');
+      pulseEl.style.position='absolute';
+      pulseEl.style.left='50%';
+      pulseEl.style.top='50%';
+      pulseEl.style.width='20px';
+      pulseEl.style.height='20px';
+      pulseEl.style.borderRadius='50%';
+      pulseEl.style.transform='translate(-50%,-50%)';
+      pulseEl.style.background='radial-gradient(circle,rgba(255,255,255,0.9),transparent 35%)';
+      pulseEl.style.filter='blur(8px)';
+      pulseEl.style.opacity='0.8';
+      pulseEl.style.zIndex='2';
+      pulseEl.style.pointerEvents='none';
+      btn.appendChild(pulseEl);
+      requestAnimationFrame(()=>{
+        pulseEl.style.transition='all 700ms cubic-bezier(.2,.9,.3,1)';
+        pulseEl.style.width='480px';
+        pulseEl.style.height='480px';
+        pulseEl.style.opacity='0';
+      });
+      setTimeout(()=>{pulseEl.remove();},750);
+    }
+  </script>
+</body>
+</html>
